@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Tap Lock</string>
+    <string name="accessibility_service_label">Double tap lock</string>
+    <string name="accessibility_description">Double-tap only (no other gestures). Android 11+: system double-tap on the launcher. Android 9–10: a tiny 1×1 overlay on the home launcher (screen on) uses outside-touch for double-tap lock. While the screen is off (Android 9–10), this accessibility service keeps a short CPU wake lock and listens for two knock/tap impulses on the accelerometer to turn the screen on. Lock only on your default home launcher via lockNow() (device admin) or the lock-screen accessibility action.</string>
+    <string name="device_admin_explanation">Allows Tap Lock to call lockNow() to turn the screen off. You can turn this off anytime in system security settings.</string>
+    <string name="device_admin_button">Enable device admin (lockNow)</string>
+    <string name="device_admin_active">Device admin: on</string>
+    <string name="ui_about_title">About Tap Lock</string>
+    <string name="ui_about_sub_overview_title">Overview</string>
+    <string name="ui_about_sub_overview_body">Runs as DoubleTapAccessibilityService. It resolves the default launcher package, then only handles double-tap when that package owns the active accessibility root—other apps are untouched.</string>
+    <string name="ui_about_sub_lock_title">Double-tap to lock</string>
+    <string name="ui_about_sub_lock_body">API 30+: system GESTURE_DOUBLE_TAP plus a full-screen touch-exploration passthrough region so touches still reach the launcher. Below API 30: a 1×1 TYPE_ACCESSIBILITY_OVERLAY with FLAG_WATCH_OUTSIDE_TOUCH; double-tap is detected from ACTION_OUTSIDE timing on the home screen.</string>
+    <string name="ui_about_sub_wake_title">Double-tap to wake</string>
+    <string name="ui_about_sub_wake_body">API 30+: same gesture path when the OS delivers it while the display is off. Below API 30: on SCREEN_OFF the service acquires PARTIAL_WAKE_LOCK, registers the accelerometer, treats two sharp impulses as a double-tap, then uses SCREEN_BRIGHT_WAKE_LOCK, WakeActivity, and a CATEGORY_HOME intent so you land on the launcher.</string>
+    <string name="ui_about_sub_lockimpl_title">How lock is invoked</string>
+    <string name="ui_about_sub_lockimpl_body">If device admin is active: DevicePolicyManager.lockNow(). Otherwise: performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN).</string>
+    <string name="section_double_tap">Double tap actions</string>
+    <string name="switch_wake_title">Double tap to wake</string>
+    <string name="switch_wake_summary">Turn the screen on from sleep.</string>
+    <string name="switch_lock_title">Double tap to lock</string>
+    <string name="switch_lock_summary">Lock the device from your home launcher when the screen is on.</string>
+    <string name="section_accessibility">Accessibility service</string>
+    <string name="accessibility_status_on">Status: running</string>
+    <string name="accessibility_status_off">Status: not enabled — turn on Tap Lock in system settings.</string>
+    <string name="accessibility_open_settings">Open accessibility settings</string>
+    <string name="section_device_admin">Device administrator</string>
+    <string name="device_admin_section_summary">Lets Tap Lock call lockNow() for a firmer screen-off. Optional; locking still works via the accessibility lock action without it.</string>
+    <string name="device_admin_status_on">lockNow() is available.</string>
+    <string name="device_admin_status_off">Using system lock action only until device admin is granted.</string>
+</resources>
